@@ -2,3 +2,25 @@
 api:
   specs:
     - openapi: ../../../payments.yaml
+groups:
+  mcp:
+    generators:
+      - name: fernapi/fern-mcp-server
+        version: latest
+        output:
+          location: fern-hosted
+          slug: payments
+  ts-sdk:
+    generators:
+      - name: fern-typescript-sdk
+        version: 3.108.4
+        output:
+          location: local-file-system
+          path: ../../../sdks/payments/typescript
+  python-sdk:
+    generators:
+      - name: fern-python-sdk
+        version: 5.41.12
+        output:
+          location: local-file-system
+          path: ../../../sdks/payments/python

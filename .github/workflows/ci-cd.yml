@@ -233,3 +233,28 @@ jobs:
         # Skips (stays green) until you add the FERN_TOKEN repo secret; then publishes.
         if: env.FERN_TOKEN != ''
         run: fern generate --docs
+
+  mcp:
+    name: MCP servers (Fern hosted)
+    needs: test
+    # Push-to-main only. Gates on Lint + QA (not performance), like docs. Deploys one hosted
+    # executable MCP server per API from the same specs — https://<org>.fernmcp.dev/<slug>.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Install Fern CLI
+        run: npm install -g fern-api
+      - name: Deploy hosted MCP servers (one per API)
+        # Skips (stays green) until the FERN_TOKEN repo secret is set; then deploys/updates.
+        if: env.FERN_TOKEN != ''
+        run: |
+          for api in orders payments users; do
+            echo "== deploy MCP: $api =="
+            fern generate --group mcp --api "$api"
+          done

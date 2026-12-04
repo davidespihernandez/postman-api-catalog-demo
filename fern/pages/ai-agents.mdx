@@ -42,8 +42,34 @@ The search-and-synthesis cost is borne by the documentation platform, not the ag
 MCP-compatible clients (Claude Code, Cursor, VS Code) can connect to the same URL — point your
 client's MCP configuration at `.../_mcp/server`.
 
+The retrieval MCP above is **read-only**: it answers questions *about* the APIs. To let an agent
+actually *call* the endpoints, we also generate **executable MCP servers** straight from the same
+OpenAPI specs.
+
+## Executable MCP servers (call the APIs)
+
+[Fern's MCP generator](https://buildwithfern.com/learn/mcp-generator) turns each OpenAPI spec into a
+hosted MCP server that exposes **one tool per operation**. The agent calls the real endpoints, and
+the credentials it already uses for the API are passed straight through. Same source of truth as the
+docs and SDKs — change the spec, regenerate, and every tool updates.
+
+| API | MCP server URL |
+|-----|----------------|
+| Orders | `https://postman-api-catalog-demo.fernmcp.dev/orders` |
+| Payments | `https://postman-api-catalog-demo.fernmcp.dev/payments` |
+| Users | `https://postman-api-catalog-demo.fernmcp.dev/users` |
+
+Each is a **streamable-HTTP** MCP server. Add one to Claude Code with:
+
+```bash
+claude mcp add --transport http orders \
+  https://postman-api-catalog-demo.fernmcp.dev/orders
+```
+
+The same URLs work in Cursor, VS Code, Postman AI requests, and any other MCP client.
+
 <Note>
-The MCP tool is read-only: it answers questions *about* the API. To let an agent *call* the
-endpoints, generate an executable MCP server from the OpenAPI spec (for example with Postman's
-AI Agent Builder).
+Two complementary servers: the **retrieval** server (above) answers *"how do I…?"* from the docs
+and keeps the agent's context small; the **executable** servers *perform* the operations. Point an
+agent at both — one to learn the API, one to use it.
 </Note>

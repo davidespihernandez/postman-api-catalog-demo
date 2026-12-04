@@ -3,6 +3,13 @@ api:
   specs:
     - openapi: ../../../orders.yaml
 groups:
+  mcp:
+    generators:
+      - name: fernapi/fern-mcp-server
+        version: latest
+        output:
+          location: fern-hosted
+          slug: orders
   ts-sdk:
     generators:
       - name: fern-typescript-sdk
