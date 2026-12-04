@@ -19,6 +19,7 @@ cloudResources:
     ../postman/collections/Payments - QA: 53522859-c30dbaa3-a2ad-47ff-b010-7acf2f9fd8f5
     ../postman/collections/Users - QA: 53522859-9399b6e0-663f-40a7-92eb-99d28a23b6b1
     ../postman/collections/Orders - QA: 53522859-54ec8184-2939-4cef-8528-56e1936bbae5
+    ../postman/collections/MCP Servers (Fern hosted): 53522859-3c86ad4a-19e8-417d-b41c-7366ee6e22bf
   environments:
     ../postman/environments/Production Users AWS.environment.yaml: 53522859-8f60449d-c57e-46b0-9241-f4b83484c73b
     ../postman/environments/Production Orders AWS.environment.yaml: 53522859-9577f7c6-d8c7-4375-bf19-85b17e418c33
@@ -33,6 +34,8 @@ cloudResources:
     ../postman/environments/Local Payments.environment.yaml: 53522859-51287dd0-19bb-4d4c-9c60-f0a865e769dd
     ../postman/environments/Local Users.environment.yaml: 53522859-80b9132d-2921-4d9f-b05a-f79fe3e1f665
     ../postman/environments/Mock Orders Local.environment.yaml: 53522859-a54b8bc3-0a8e-475d-9400-9ce1bcd357be
+    ../postman/environments/MCP Servers (Fern).environment.yaml: 53522859-335e1833-7ece-4b98-97cf-1bfd05e0b1f9
+    ../postman/environments/Mock Orders Local Deployed.environment.yaml: 53522859-13e3fb13-918f-429c-a51e-4f4435a722c8
   specs:
     ../index.yaml: 938c2265-93e0-4b10-b1c7-a56562cdde6b
     ../payment-refund-webhook.yaml: e0d2234b-6fd1-44e9-a471-ddf280333793
@@ -44,3 +47,5 @@ cloudResources:
     ../postman/documents/API documentation.md: 7b0ff53e-be54-444f-b7b9-50275b264f21
   globals:
     ../postman/globals/workspace.globals.yaml: a67803c3-ab87-489d-82ae-704c8a19ebdc
+  mocks:
+    ../postman/mocks/new-mock/config.yaml: 01a0c81a-ed81-7347-bb79-b3b039acec9e

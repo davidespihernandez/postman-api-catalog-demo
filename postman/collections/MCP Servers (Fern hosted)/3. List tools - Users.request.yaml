@@ -1,0 +1,41 @@
+$kind: http-request
+url: "{{usersMcpUrl}}"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: "application/json, text/event-stream"
+body:
+  type: json
+  content: |-
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('HTTP 200', function () { pm.response.to.have.status(200); });
+
+      // Fern streamable-HTTP MCP returns the JSON-RPC result SSE-framed:
+      //   event: message\n data: {"result":{"tools":[...]}}
+      var raw = pm.response.text();
+      var payload = null;
+      try {
+        var dataLine = raw.split('\n').find(function (l) { return l.indexOf('data:') === 0; });
+        payload = JSON.parse(dataLine ? dataLine.slice(5).trim() : raw);
+      } catch (e) { payload = null; }
+
+      pm.test('JSON-RPC result present', function () {
+        pm.expect(payload && payload.result, 'no JSON-RPC result in response').to.exist;
+      });
+
+      var tools = (payload && payload.result && payload.result.tools) || [];
+      pm.test('At least one tool returned', function () {
+        pm.expect(tools.length, 'tool count').to.be.above(0);
+      });
+
+      console.log('Users MCP tools (' + tools.length + '): ' +
+        tools.map(function (t) { return t.name; }).join(', '));
+order: 3000

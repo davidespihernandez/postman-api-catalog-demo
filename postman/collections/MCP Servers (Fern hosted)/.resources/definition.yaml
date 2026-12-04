@@ -1,0 +1,12 @@
+$kind: collection
+description: |-
+  Executable MCP servers generated from the Retail Commerce APIs by Fern's MCP
+  generator, hosted at *.fernmcp.dev. Each request is a JSON-RPC `tools/list`
+  call over the MCP **streamable HTTP** transport (POST + `Accept: text/event-stream`),
+  so it works with a plain HTTP request and runs in CI.
+
+  Fern's servers are stateless: no `Mcp-Session-Id` is issued and `tools/list`
+  works without a prior `initialize`. Responses are SSE-framed
+  (`event: message` / `data: {json}`), so the test scripts parse the `data:` line.
+
+  Select the "MCP Servers (Fern)" environment before running.

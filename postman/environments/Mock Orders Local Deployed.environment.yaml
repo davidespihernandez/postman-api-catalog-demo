@@ -1,0 +1,4 @@
+name: Mock Orders Local Deployed
+values:
+  - key: baseUrl
+    value: ''
