@@ -53,7 +53,7 @@ jobs:
         run: postman login --with-api-key ${{ secrets.POSTMAN_API_KEY }}
       - name: Spec lint (local specs — the Spec Hub source of truth)
         run: |
-          for f in orders.yaml payments.yaml users.yaml; do
+          for f in orders.json payments.json users.json; do
             echo "== lint $f =="
             postman spec lint "$f"
           done
