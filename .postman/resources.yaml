@@ -1,12 +1,16 @@
 workspace:
   id: 37875132-fcb4-4a68-ae65-2913c91fdd60
+
 localResources:
   specs:
     - ../index.yaml
-    - ../payment-refund-webhook.yaml
-    - ../users.yaml
-    - ../payments.yaml
-    - ../orders.yaml
+    - ../payment-refund-webhook.json
+    - ../users.json
+    - ../payments.json
+    - ../orders.json
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
 cloudResources:
   collections:
     ../postman/collections/Orders GET performance test: 53522859-252dae41-d1c6-4dcc-9907-0964eb173855
@@ -38,10 +42,10 @@ cloudResources:
     ../postman/environments/Mock Orders Local Deployed.environment.yaml: 53522859-13e3fb13-918f-429c-a51e-4f4435a722c8
   specs:
     ../index.yaml: 938c2265-93e0-4b10-b1c7-a56562cdde6b
-    ../payment-refund-webhook.yaml: e0d2234b-6fd1-44e9-a471-ddf280333793
-    ../users.yaml: 2800392b-e6be-412d-a3b3-61195f715baa
-    ../payments.yaml: f020c429-d756-4379-b951-17634c10c5b9
-    ../orders.yaml: fff8186c-d957-4a94-b325-e17b033f74e1
+    ../orders.json: fff8186c-d957-4a94-b325-e17b033f74e1
+    ../payment-refund-webhook.json: e0d2234b-6fd1-44e9-a471-ddf280333793
+    ../payments.json: f020c429-d756-4379-b951-17634c10c5b9
+    ../users.json: 2800392b-e6be-412d-a3b3-61195f715baa
   datasets: {}
   documents:
     ../postman/documents/API documentation.md: 7b0ff53e-be54-444f-b7b9-50275b264f21
@@ -49,3 +53,10 @@ cloudResources:
     ../postman/globals/workspace.globals.yaml: a67803c3-ab87-489d-82ae-704c8a19ebdc
   mocks:
     ../postman/mocks/new-mock/config.yaml: 01a0c81a-ed81-7347-bb79-b3b039acec9e
+resourceNameMappings:
+  specs:
+    - ../index.yaml: Async
+    - ../orders.json: Orders
+    - ../payment-refund-webhook.json: Payments webhook
+    - ../payments.json: Payments
+    - ../users.json: Users

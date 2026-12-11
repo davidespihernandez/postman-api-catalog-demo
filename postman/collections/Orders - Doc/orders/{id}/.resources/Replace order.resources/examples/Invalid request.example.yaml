@@ -37,11 +37,11 @@ response:
         "properties": {
           "error": {
             "type": "string",
-            "example": "Order not found"
+            "example": "Resource not found"
           },
           "service": {
             "type": "string",
-            "example": "orders-api"
+            "example": "retail-commerce-api"
           }
         },
         "required": [
