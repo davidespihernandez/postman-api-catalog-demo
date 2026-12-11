@@ -26,5 +26,9 @@ body:
   type: text
   content: ""
 settings: {}
+scripts:
+  - type: afterResponse
+    code: ""
+    language: text/javascript
 examples: ./.resources/Get order by ID.resources/examples
 order: 1000

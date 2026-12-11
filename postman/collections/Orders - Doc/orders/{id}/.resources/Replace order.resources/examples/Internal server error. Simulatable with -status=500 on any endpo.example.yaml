@@ -53,7 +53,7 @@ response:
           },
           "service": {
             "type": "string",
-            "example": "orders-api"
+            "example": "retail-commerce-api"
           },
           "delayMs": {
             "type": "integer",

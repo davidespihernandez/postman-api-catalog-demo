@@ -5,33 +5,33 @@
 # This file is declarative metadata and does not execute workflows by itself.
 workflows:
   syncSpecToCollection:
-    - spec: ../users.yaml
+    - spec: ../users.json
       collection: ../postman/collections/Users - Doc
       options:
         syncExamples: false
         deleteOrphanedRequests: false
-    - spec: ../payments.yaml
+    - spec: ../payments.json
       collection: ../postman/collections/Payments - Doc
       options:
         syncExamples: false
         deleteOrphanedRequests: false
-    - spec: ../orders.yaml
+    - spec: ../orders.json
       collection: ../postman/collections/Orders - Doc
       options:
         syncExamples: false
         deleteOrphanedRequests: false
   syncCollectionToSpec:
-    - spec: ../users.yaml
+    - spec: ../users.json
       collection: ../postman/collections/Users - Doc
       options:
         syncExamples: false
         deleteOrphanedRequests: false
-    - spec: ../payments.yaml
+    - spec: ../payments.json
       collection: ../postman/collections/Payments - Doc
       options:
         syncExamples: false
         deleteOrphanedRequests: false
-    - spec: ../orders.yaml
+    - spec: ../orders.json
       collection: ../postman/collections/Orders - Doc
       options:
         syncExamples: false

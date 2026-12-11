@@ -3,7 +3,10 @@
   "info": {
     "title": "Orders API",
     "version": "1.0.0",
-    "description": "Demo orders service for the Postman API Catalog walkthrough.\n\nOptional query parameters on all endpoints except /openapi.json:\n- delay or wait: milliseconds to wait before responding (max 30000)\n- status or error: HTTP status code to return (e.g. 500); error=true also returns 500"
+    "description": "Demo orders service for the Postman API Catalog walkthrough.\n\nOptional query parameters on all endpoints except /openapi.json:\n\n- delay or wait: milliseconds to wait before responding (max 30000)\n    \n- status or error: HTTP status code to return (e.g. 500); error=true also returns 500",
+    "contact": {
+      "name": "David"
+    }
   },
   "servers": [
     {

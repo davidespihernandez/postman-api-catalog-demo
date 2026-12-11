@@ -1,4 +1,5 @@
 $kind: http-example
+name: Paginated-style order list. 10 items.
 request:
   url: "{{baseUrl}}/orders"
   method: GET
