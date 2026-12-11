@@ -66,7 +66,7 @@ grep -rn "18-157-170-15\|postman-api-catalog-demo\|i-0b7891\|005904641462\|david
 
 | Thing | Current value | Where to change |
 |-------|---------------|-----------------|
-| API base URL (VM host) | `18-157-170-15.nip.io` | root `orders.yaml`/`payments.yaml`/`users.yaml` (`servers`), `apis/*/openapi.json`, `postman/environments/Production * AWS`, `fern/docs.yml` + `fern/pages/*` |
+| API base URL (VM host) | `18-157-170-15.nip.io` | root `orders-v1.json`/`payments-v1.json`/`users-v1.json` (`servers`), `apis/*/openapi.json`, `postman/environments/Production * AWS`, `fern/docs.yml` + `fern/pages/*` |
 | AWS instance / host / region / deploy-role ARN | `i-0b7891…`, `18-157-170-15.nip.io`, `eu-central-1`, `…:role/github-actions-postman-deploy` | `.github/workflows/ci-cd.yml` `env:`, `runtime-vm/aws/aws.env` |
 | Deploy git URL (fork owner) | `davidespihernandez/postman-api-catalog-demo` | `.github/workflows/ci-cd.yml` "Deploy to AWS" step |
 | Postman collection / env IDs | `53522859-…` | `.github/workflows/ci-cd.yml` `env:` (read from `.postman/resources.yaml` after your first sync) |

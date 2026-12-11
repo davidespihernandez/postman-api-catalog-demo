@@ -53,7 +53,7 @@ jobs:
         run: postman login --with-api-key ${{ secrets.POSTMAN_API_KEY }}
       - name: Spec lint (local specs — the Spec Hub source of truth)
         run: |
-          for f in orders.json payments.json users.json; do
+          for f in orders-v1.json payments-v1.json users-v1.json; do
             echo "== lint $f =="
             postman spec lint "$f"
           done
@@ -254,7 +254,7 @@ jobs:
         # Skips (stays green) until the FERN_TOKEN repo secret is set; then deploys/updates.
         if: env.FERN_TOKEN != ''
         run: |
-          for api in orders payments users; do
+          for api in orders-v1 payments-v1 users-v1; do
             echo "== deploy MCP: $api =="
             fern generate --group mcp --api "$api"
           done

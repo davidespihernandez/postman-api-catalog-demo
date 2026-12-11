@@ -55,15 +55,20 @@ docs and SDKs — change the spec, regenerate, and every tool updates.
 
 | API | MCP server URL |
 |-----|----------------|
-| Orders | `https://postman-api-catalog-demo.fernmcp.dev/orders` |
-| Payments | `https://postman-api-catalog-demo.fernmcp.dev/payments` |
-| Users | `https://postman-api-catalog-demo.fernmcp.dev/users` |
+| Orders | `https://postman-api-catalog-demo.fernmcp.dev/orders-v1` |
+| Payments | `https://postman-api-catalog-demo.fernmcp.dev/payments-v1` |
+| Users | `https://postman-api-catalog-demo.fernmcp.dev/users-v1` |
+
+The `-v1` suffix is the API's **major version**: each major gets its own stable
+URL (and its own SDK). A backwards-compatible change (minor/patch) redeploys the
+same `-v1` server in place; a breaking change ships as a **new** server
+(`…/orders-v2`) so existing integrations on `-v1` keep working.
 
 Each is a **streamable-HTTP** MCP server. Add one to Claude Code with:
 
 ```bash
-claude mcp add --transport http orders \
-  https://postman-api-catalog-demo.fernmcp.dev/orders
+claude mcp add --transport http orders-v1 \
+  https://postman-api-catalog-demo.fernmcp.dev/orders-v1
 ```
 
 The same URLs work in Cursor, VS Code, Postman AI requests, and any other MCP client.

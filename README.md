@@ -71,8 +71,8 @@ Postman **local (git) is the source of truth**; the cloud workspace is the publi
 
 ## Developer portal (Fern)
 
-A **Fern** developer portal (`fern/`) is generated from the same `orders.yaml` / `payments.yaml` /
-`users.yaml` OpenAPI specs — one contract driving the Postman workspace, the CI, and the docs site.
+A **Fern** developer portal (`fern/`) is generated from the same `orders-v1.json` / `payments-v1.json` /
+`users-v1.json` OpenAPI specs — one contract driving the Postman workspace, the CI, and the docs site.
 (Fern is a Postman company.) It publishes a Home landing page + three API-reference sections with an
 interactive **API Explorer** (wired to the live AWS host), plus guide pages for the refund webhook,
 MQTT flow, and AI agents. With **Ask Fern** enabled it also serves an **MCP server** at

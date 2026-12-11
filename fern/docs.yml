@@ -38,11 +38,11 @@ navigation:
   - tab: api
     layout:
       - api: Orders API
-        api-name: orders
+        api-name: orders-v1
       - api: Payments API
-        api-name: payments
+        api-name: payments-v1
       - api: Users API
-        api-name: users
+        api-name: users-v1
 navbar-links:
   - type: minimal
     text: Support
