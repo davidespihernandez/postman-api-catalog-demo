@@ -24,8 +24,8 @@ deployed by `runtime-vm/deploy-runtime.sh`; manage it with `./control.sh` (SSM-b
 
 ## Layout
 - `apis/<api>/` — Node/Express server (`src/server.mjs`), `openapi.json` (committed)
-- `orders.yaml` / `payments.yaml` / `users.yaml` — Spec Hub OpenAPI specs (source of truth)
-- `index.yaml` (AsyncAPI notifications), `payment-refund-webhook.yaml`
+- `orders-v1.json` / `payments-v1.json` / `users-v1.json` — Spec Hub OpenAPI specs (source of truth), major version in the filename
+- `index.yaml` (AsyncAPI notifications), `payment-refund-webhook.json`
 - `runtime-vm/` — the on-VM stack + `aws/` control config; `scripts/mqtt-webhook-bridge.mjs`
 - `postman/` — collections (`* - QA`, `* - Doc`, `Notifications (MQTT)`), `Production * AWS` envs
 - `frontend/` — React UI + Playwright browser-testing demo

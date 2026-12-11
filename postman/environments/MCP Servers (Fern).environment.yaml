@@ -1,17 +1,17 @@
 name: MCP Servers (Fern)
 values:
   - key: ordersMcpUrl
-    value: 'https://postman-api-catalog-demo.fernmcp.dev/orders'
+    value: 'https://postman-api-catalog-demo.fernmcp.dev/orders-v1'
     enabled: true
     type: default
     description: Fern-hosted executable MCP server for the Orders API (streamable HTTP)
   - key: paymentsMcpUrl
-    value: 'https://postman-api-catalog-demo.fernmcp.dev/payments'
+    value: 'https://postman-api-catalog-demo.fernmcp.dev/payments-v1'
     enabled: true
     type: default
     description: Fern-hosted executable MCP server for the Payments API (streamable HTTP)
   - key: usersMcpUrl
-    value: 'https://postman-api-catalog-demo.fernmcp.dev/users'
+    value: 'https://postman-api-catalog-demo.fernmcp.dev/users-v1'
     enabled: true
     type: default
     description: Fern-hosted executable MCP server for the Users API (streamable HTTP)

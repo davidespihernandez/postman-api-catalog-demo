@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://schema.buildwithfern.dev/generators-yml.json
 api:
   specs:
-    - openapi: ../../../payments.json
+    - openapi: ../../../users-v1.json
 groups:
   mcp:
     generators:
@@ -9,18 +9,18 @@ groups:
         version: latest
         output:
           location: fern-hosted
-          slug: payments
+          slug: users-v1
   ts-sdk:
     generators:
       - name: fern-typescript-sdk
         version: 3.108.4
         output:
           location: local-file-system
-          path: ../../../sdks/payments/typescript
+          path: ../../../sdks/users/v1/typescript
   python-sdk:
     generators:
       - name: fern-python-sdk
         version: 5.41.12
         output:
           location: local-file-system
-          path: ../../../sdks/payments/python
+          path: ../../../sdks/users/v1/python

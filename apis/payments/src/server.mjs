@@ -8,8 +8,8 @@ const SERVICE = "payments-api";
 const VERSION = "1.0.0";
 const PORT = Number(process.env.PORT) || 8788;
 const REFUND_WEBHOOK_URL = process.env.REFUND_WEBHOOK_URL || "";
-// Single source of truth: the top-level payments.json spec.
-const openapi = JSON.parse(await readFile(new URL("../../../payments.json", import.meta.url)));
+// Single source of truth: the top-level payments-v1.json spec.
+const openapi = JSON.parse(await readFile(new URL("../../../payments-v1.json", import.meta.url)));
 
 let payments = [
   { id: "pay-001", orderId: "ord-001", amount: 49.99, status: "completed", currency: "USD" },
