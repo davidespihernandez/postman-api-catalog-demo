@@ -82,7 +82,7 @@
         "summary": "List orders",
         "responses": {
           "200": {
-            "description": "Paginated-style order list. 10 items.",
+            "description": "Paginated-style order list.",
             "content": {
               "application/json": {
                 "schema": {
@@ -106,7 +106,8 @@
           "500": {
             "$ref": "./components/common.yaml#/components/responses/InternalServerError"
           }
-        }
+        },
+        "description": ""
       },
       "post": {
         "tags": [
