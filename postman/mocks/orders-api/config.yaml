@@ -1,10 +1,10 @@
-id: 01a0c81a-ed81-7347-bb79-b3b039acec9e
+id: 01a298fc-d1a4-76d8-b842-fb79b47ba1ab
 version: 1
 name: Orders API Mock
-slug: new-mock-02314
-enableSession: true
+slug: orders-api
+enableSession: false
 protocol: http
-port: 4500
+port: 4501
 autoRestartOnChange: true
 logging:
   level: verbose
@@ -13,4 +13,3 @@ scenarios:
   - name: default
     path: ./default.js
     default: true
-    id: 01a0c885-4c9c-708b-939b-2ca79344e40f

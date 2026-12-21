@@ -51,8 +51,7 @@ cloudResources:
     ../postman/documents/API documentation.md: 7b0ff53e-be54-444f-b7b9-50275b264f21
   globals:
     ../postman/globals/workspace.globals.yaml: a67803c3-ab87-489d-82ae-704c8a19ebdc
-  mocks:
-    ../postman/mocks/new-mock/config.yaml: 01a0c81a-ed81-7347-bb79-b3b039acec9e
+  mocks: {}
 resourceNameMappings:
   specs:
     - ../index.yaml: Async
