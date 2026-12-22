@@ -29,7 +29,7 @@ scripts:
       // Value assertions
       pm.test('Response has id', function () { pm.expect(body.id).to.be.a('string').and.not.empty; });
       pm.test('customerId matches', function () { pm.expect(body.customerId).to.eql('usr-002'); });
-      pm.test('total matches', function () { pm.expect(body.total).to.eql(99.5); });
+      pm.test('total matches amount', function () { pm.expect(body.total).to.eql(99.5); });
       pm.collectionVariables.set('qaRecordId', body.id);
     language: text/javascript
 order: 1000
